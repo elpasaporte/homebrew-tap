@@ -6,7 +6,7 @@ set -eu
 
 HOST="@HOST@"
 NAME="com.justwatch.gopass"
-BROWSERS="chrome chromium brave firefox"
+BROWSERS="chrome chrome-beta chromium brave firefox"
 # The Chrome Web Store ID and the Firefox add-on ID of gopassbridge, which
 # puente keeps so both work with the same manifest.
 CHROME_ORIGINS="chrome-extension://kkhfnlkhiapbiehimabddjbimfaijdhk/"
@@ -39,10 +39,12 @@ die() {
 profile_dir() {
 	case "$(uname -s)/$1" in
 	Darwin/chrome) echo "$HOME/Library/Application Support/Google/Chrome" ;;
+	Darwin/chrome-beta) echo "$HOME/Library/Application Support/Google/Chrome Beta" ;;
 	Darwin/chromium) echo "$HOME/Library/Application Support/Chromium" ;;
 	Darwin/brave) echo "$HOME/Library/Application Support/BraveSoftware/Brave-Browser" ;;
 	Darwin/firefox) echo "$HOME/Library/Application Support/Firefox" ;;
 	Linux/chrome) echo "$HOME/.config/google-chrome" ;;
+	Linux/chrome-beta) echo "$HOME/.config/google-chrome-beta" ;;
 	Linux/chromium) echo "$HOME/.config/chromium" ;;
 	Linux/brave) echo "$HOME/.config/BraveSoftware/Brave-Browser" ;;
 	Linux/firefox) echo "$HOME/.mozilla" ;;

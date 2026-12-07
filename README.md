@@ -51,7 +51,7 @@ The host starts `gpg-agent`, works around the open-files limit of macOS that mak
 puente-setup install
 ```
 
-`puente-setup install` writes the manifest for each of Chrome, Chromium, Brave and Firefox that has a profile folder; name the browsers to choose them (`puente-setup install brave firefox`). It replaces a manifest that `gopass-jsonapi configure` wrote. Add `--extension-id <id>` to also allow an unpacked build of puente, `puente-setup print chrome` shows a manifest without writing it, and `puente-setup remove` takes them all away again.
+`puente-setup install` writes the manifest for each of Chrome, Chrome Beta, Chromium, Brave and Firefox that has a profile folder; name the browsers to choose them (`puente-setup install brave firefox`). It replaces a manifest that `gopass-jsonapi configure` wrote. Add `--extension-id <id>` to also allow an unpacked build of puente, `puente-setup print chrome` shows a manifest without writing it, and `puente-setup remove` takes them all away again.
 
 ## pasaporte-mac
 

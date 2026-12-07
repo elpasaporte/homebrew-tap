@@ -20,8 +20,8 @@ class PuenteHost < Formula
   def caveats
     <<~EOS
       Homebrew cannot write to your home folder, so no browser knows the host yet.
-      Write its manifest for each browser that has a profile (Chrome, Chromium,
-      Brave and Firefox) with:
+      Write its manifest for each browser that has a profile (Chrome, Chrome Beta,
+      Chromium, Brave and Firefox) with:
         puente-setup install
       This replaces a manifest that `gopass-jsonapi configure` wrote before.
       Remove the manifests with:

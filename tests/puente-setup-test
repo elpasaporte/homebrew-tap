@@ -40,12 +40,14 @@ case "$(uname -s)" in
 Darwin)
 	support="$work/home/Library/Application Support"
 	chrome="$support/Google/Chrome"
+	beta="$support/Google/Chrome Beta/NativeMessagingHosts"
 	brave="$support/BraveSoftware/Brave-Browser/NativeMessagingHosts"
 	firefox_profiles="$support/Firefox"
 	firefox="$support/Mozilla/NativeMessagingHosts"
 	;;
 Linux)
 	chrome="$work/home/.config/google-chrome"
+	beta="$work/home/.config/google-chrome-beta/NativeMessagingHosts"
 	brave="$work/home/.config/BraveSoftware/Brave-Browser/NativeMessagingHosts"
 	firefox_profiles="$work/home/.mozilla"
 	firefox="$work/home/.mozilla/native-messaging-hosts"
@@ -64,6 +66,10 @@ json "$chrome/$manifest" allowed_origins "chrome-extension://kkhfnlkhiapbiehimab
 json "$firefox/$manifest" path "$host"
 json "$firefox/$manifest" allowed_extensions "{eec37db0-22ad-4bf1-9068-5ae08df8c7e9}"
 [ -e "$brave/$manifest" ] && fail "install wrote for brave, which has no profile"
+[ -e "$beta/$manifest" ] && fail "install wrote for chrome-beta, which has no profile"
+
+setup install chrome-beta >/dev/null
+json "$beta/$manifest" allowed_origins "chrome-extension://kkhfnlkhiapbiehimabddjbimfaijdhk/"
 
 setup --extension-id abcdefghijklmnopabcdefghijklmnop install brave >/dev/null
 json "$brave/$manifest" allowed_origins "chrome-extension://abcdefghijklmnopabcdefghijklmnop/"
@@ -78,5 +84,6 @@ setup remove chrome >/dev/null
 setup remove >/dev/null
 [ -e "$firefox/$manifest" ] && fail "remove left the firefox manifest"
 [ -e "$brave/$manifest" ] && fail "remove left the brave manifest"
+[ -e "$beta/$manifest" ] && fail "remove left the chrome-beta manifest"
 
 echo "puente-setup: all checks passed"
