@@ -1,0 +1,53 @@
+# What goreleaser writes to Casks/revisor.rb when https://github.com/elpasaporte/revisor
+# pushes a v* tag (its .goreleaser.yaml, homebrew_casks). Nobody edits the real
+# cask by hand: change the goreleaser config and release again. This file is
+# not named .rb on purpose, because `brew readall` (and so `brew test-bot`)
+# refuses a cask whose download does not exist yet. Delete it once
+# Casks/revisor.rb is here.
+#
+# cask "revisor" do
+#   version "0.1.0"
+#
+#   on_macos do
+#     on_arm do
+#       sha256 "the sha256 of revisor_darwin_arm64.tar.gz"
+#       url "https://github.com/elpasaporte/revisor/releases/download/v#{version}/revisor_darwin_arm64.tar.gz"
+#     end
+#     on_intel do
+#       sha256 "the sha256 of revisor_darwin_amd64.tar.gz"
+#       url "https://github.com/elpasaporte/revisor/releases/download/v#{version}/revisor_darwin_amd64.tar.gz"
+#     end
+#   end
+#   on_linux do
+#     on_arm do
+#       sha256 "the sha256 of revisor_linux_arm64.tar.gz"
+#       url "https://github.com/elpasaporte/revisor/releases/download/v#{version}/revisor_linux_arm64.tar.gz"
+#     end
+#     on_intel do
+#       sha256 "the sha256 of revisor_linux_amd64.tar.gz"
+#       url "https://github.com/elpasaporte/revisor/releases/download/v#{version}/revisor_linux_amd64.tar.gz"
+#     end
+#   end
+#
+#   name "revisor"
+#   desc "Audit a gopass password store for weak, reused, leaked and old passwords"
+#   homepage "https://github.com/elpasaporte/revisor"
+#
+#   livecheck do
+#     skip "Auto-generated on release."
+#   end
+#
+#   binary "revisor"
+#
+#   postflight_steps do
+#     on_macos do
+#       run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/revisor"]
+#     end
+#   end
+#
+#   zap :not_required
+#
+#   caveats <<~EOS
+#     revisor runs the gopass and git on your PATH.
+#   EOS
+# end

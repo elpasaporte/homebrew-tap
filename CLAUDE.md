@@ -1,11 +1,11 @@
 # CLAUDE.md
 
-The Homebrew tap of the elpasaporte tools (`brew tap elpasaporte/tap`). The README says what each formula is.
+The Homebrew tap of the elpasaporte tools (`brew tap elpasaporte/tap`). The README says what each formula and cask is.
 
 ## Commands
 
 ```bash
-just ci      # brew style, shellcheck + shfmt, tests/puente-setup.sh
+just ci      # brew style on Formula and Casks, shellcheck + shfmt, tests/puente-setup.sh
 just audit   # brew audit --strict --new, only when this folder is the tapped elpasaporte/tap
 ```
 
@@ -13,9 +13,10 @@ Run brew with `HOMEBREW_NO_AUTO_UPDATE=1` (the justfile sets it). Never `brew in
 
 ## Rules
 
-- `revisor`, `respaldo` and `puente-host` are head-only until their repositories publish releases. When one does, add `url` and `sha256` from the release and keep `head`.
-- The Go formulae build `./cmd/<name>` and their test runs `<name> --help`; change both if the layout of that repository changes.
+- **`Casks/revisor.rb` and `Casks/respaldo.rb` belong to GoReleaser.** The release workflow of each tool commits them on a `v*` tag (`homebrew_casks` in its `.goreleaser.yaml`, with the secret `HOMEBREW_TAP_GITHUB_TOKEN`). Do not edit them here: change the tool's goreleaser config and release again. Until the first release they are `Casks/<name>.rb.template`; delete a template when its real cask arrives.
+- **No `revisor` or `respaldo` formula.** A formula with a cask's name in the same tap wins `brew install elpasaporte/tap/<name>`; building from source is `go install`. The casks have no `depends_on`, because goreleaser prints `dependencies` in a layout `brew style` refuses; they name what they need in `caveats`.
+- `puente-host` is head-only until its scripts get a release. When it does, add `url` and `sha256` and keep `head`.
 - `puente-host` installs `puente-host/puente-host.sh` and `puente-host/puente-setup.sh` from this repository, with `@HOMEBREW_PREFIX@`, `@GOPASS_JSONAPI@` and `@HOST@` filled in by `inreplace`. Keep the placeholders in step with the formula.
 - The manifest is `com.justwatch.gopass` with the IDs gopass-jsonapi itself writes (`internal/jsonapi/manifest` in gopasspw/gopass-jsonapi), so the extension and `gopass-jsonapi configure` stay interchangeable. Homebrew cannot write to the home directory, so only `puente-setup` writes manifests, never the formula.
-- No file in `Casks/` ends in `.rb` unless it holds a real cask: `brew readall` fails on one that does not. The macOS cask is `Casks/pasaporte-mac.rb.template` until a release exists.
+- No file in `Casks/` ends in `.rb` unless it holds a real cask with a real download: `brew readall` fails on one that does not. The macOS cask is `Casks/pasaporte-mac.rb.template` until a release exists.
 - This repository is public: no key, store entry, `.gpg-id`, address or token, and no real home paths in tests.

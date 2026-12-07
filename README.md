@@ -6,21 +6,38 @@
 brew tap elpasaporte/tap
 ```
 
-## Formulae
+## What is in it
 
-| Formula | What it installs |
-| --- | --- |
-| `revisor` | [revisor](https://github.com/elpasaporte/revisor), which checks a gopass store for problems. |
-| `respaldo` | [respaldo](https://github.com/elpasaporte/respaldo), which backs up a gopass store. |
-| `puente-host` | The native messaging host for [puente](https://github.com/elpasaporte/puente), the browser extension, and the `puente-setup` command that registers it with the browsers. |
+| Name | Kind | What it installs |
+| --- | --- | --- |
+| `revisor` | cask | [revisor](https://github.com/elpasaporte/revisor), which checks a gopass store for weak, reused, leaked and old passwords. |
+| `respaldo` | cask | [respaldo](https://github.com/elpasaporte/respaldo), which makes a printable recovery kit for the GPG key of a gopass store. |
+| `puente-host` | formula | The native messaging host for [puente](https://github.com/elpasaporte/puente), the browser extension, and the `puente-setup` command that registers it with the browsers. |
 
-`revisor` and `respaldo` have no release yet, so they build from the `main` branch and need `--HEAD`:
+`puente-host` builds from `main`, because its two scripts live in this repository:
 
 ```bash
-brew install --HEAD elpasaporte/tap/revisor elpasaporte/tap/respaldo
+brew install --HEAD elpasaporte/tap/puente-host
 ```
 
-`puente-host` also builds from `main`, because its two scripts live in this repository.
+## revisor and respaldo
+
+Both are casks of prebuilt binaries, for macOS and Linux on amd64 and arm64:
+
+```bash
+brew install elpasaporte/tap/revisor elpasaporte/tap/respaldo
+```
+
+Nobody writes these casks by hand. When revisor or respaldo pushes a tag `vX.Y.Z`, its release workflow runs [GoReleaser](https://goreleaser.com/customization/homebrew_casks/), which publishes the GitHub release and commits `Casks/revisor.rb` or `Casks/respaldo.rb` here with the new version and checksums. A pre-release tag (`v1.2.0-rc.1`) leaves the cask as it is. To change a cask, change `homebrew_casks` in that tool's `.goreleaser.yaml` and release again.
+
+Until the first release, `Casks/revisor.rb.template` and `Casks/respaldo.rb.template` show what GoReleaser will write. They are not named `.rb`, because `brew readall` refuses a cask whose download does not exist yet. Delete a template when its real cask arrives.
+
+There are no formulae that build revisor or respaldo from source. A formula and a cask with the same name in one tap make `brew install elpasaporte/tap/revisor` pick the formula, and `go install` already builds from source:
+
+```bash
+go install github.com/elpasaporte/revisor/cmd/revisor@latest
+go install github.com/elpasaporte/respaldo/cmd/respaldo@latest
+```
 
 ## puente-host
 
@@ -29,20 +46,19 @@ A browser extension can talk to a program on the computer only through a native 
 The host starts `gpg-agent`, works around the open-files limit of macOS that makes gnupg 2.5 hang, and then runs `gopass-jsonapi listen`. Homebrew cannot write to the home directory when it installs a formula, so after the install run:
 
 ```bash
-brew install --HEAD elpasaporte/tap/puente-host
 puente-setup install
 ```
 
 `puente-setup install` writes the manifest for each of Chrome, Chromium, Brave and Firefox that has a profile folder; name the browsers to choose them (`puente-setup install brave firefox`). It replaces a manifest that `gopass-jsonapi configure` wrote. Add `--extension-id <id>` to also allow an unpacked build of puente, `puente-setup print chrome` shows a manifest without writing it, and `puente-setup remove` takes them all away again.
 
-## Casks
+## pasaporte-mac
 
 The macOS app has no release yet, so its cask is only a template: [`Casks/pasaporte-mac.rb.template`](Casks/pasaporte-mac.rb.template) says how to turn it into a cask once the first release is out.
 
 ## Development
 
 ```bash
-just ci      # brew style, shellcheck and shfmt, and the puente-setup tests
+just ci      # brew style on the formulae and casks, shellcheck and shfmt, and the puente-setup tests
 just audit   # brew audit --strict --new, when this folder is the tapped elpasaporte/tap
 just fmt     # format the scripts and fix what brew style can
 ```

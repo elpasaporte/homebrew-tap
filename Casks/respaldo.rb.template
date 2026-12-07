@@ -1,0 +1,53 @@
+# What goreleaser writes to Casks/respaldo.rb when https://github.com/elpasaporte/respaldo
+# pushes a v* tag (its .goreleaser.yaml, homebrew_casks). Nobody edits the real
+# cask by hand: change the goreleaser config and release again. This file is
+# not named .rb on purpose, because `brew readall` (and so `brew test-bot`)
+# refuses a cask whose download does not exist yet. Delete it once
+# Casks/respaldo.rb is here.
+#
+# cask "respaldo" do
+#   version "0.1.0"
+#
+#   on_macos do
+#     on_arm do
+#       sha256 "the sha256 of respaldo_darwin_arm64.tar.gz"
+#       url "https://github.com/elpasaporte/respaldo/releases/download/v#{version}/respaldo_darwin_arm64.tar.gz"
+#     end
+#     on_intel do
+#       sha256 "the sha256 of respaldo_darwin_amd64.tar.gz"
+#       url "https://github.com/elpasaporte/respaldo/releases/download/v#{version}/respaldo_darwin_amd64.tar.gz"
+#     end
+#   end
+#   on_linux do
+#     on_arm do
+#       sha256 "the sha256 of respaldo_linux_arm64.tar.gz"
+#       url "https://github.com/elpasaporte/respaldo/releases/download/v#{version}/respaldo_linux_arm64.tar.gz"
+#     end
+#     on_intel do
+#       sha256 "the sha256 of respaldo_linux_amd64.tar.gz"
+#       url "https://github.com/elpasaporte/respaldo/releases/download/v#{version}/respaldo_linux_amd64.tar.gz"
+#     end
+#   end
+#
+#   name "respaldo"
+#   desc "Make a printable recovery kit for the GPG key of a gopass store"
+#   homepage "https://github.com/elpasaporte/respaldo"
+#
+#   livecheck do
+#     skip "Auto-generated on release."
+#   end
+#
+#   binary "respaldo"
+#
+#   postflight_steps do
+#     on_macos do
+#       run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/respaldo"]
+#     end
+#   end
+#
+#   zap :not_required
+#
+#   caveats <<~EOS
+#     respaldo runs the gpg on your PATH to make a kit; restoring one needs nothing else.
+#   EOS
+# end

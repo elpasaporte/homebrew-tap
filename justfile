@@ -8,9 +8,9 @@ default:
 # Every check that runs without tapping: style, the shell scripts, their tests.
 ci: style lint test
 
-# Homebrew's RuboCop rules on the formulae.
+# Homebrew's RuboCop rules on the formulae and the casks (templates are skipped).
 style:
-    brew style Formula/*.rb
+    brew style Formula Casks
 
 # shellcheck and shfmt on puente-host's scripts and the tests.
 lint:
@@ -23,7 +23,7 @@ test:
 
 fmt:
     shfmt --write puente-host tests
-    brew style --fix Formula/*.rb
+    brew style --fix Formula Casks
 
 # brew audit needs the tap installed; it runs when the tapped copy is this folder.
 audit:
