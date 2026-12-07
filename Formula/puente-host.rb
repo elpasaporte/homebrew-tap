@@ -7,13 +7,13 @@ class PuenteHost < Formula
   depends_on "gopass-jsonapi"
 
   def install
-    libexec.install "puente-host/puente-host.sh" => "puente-host"
+    libexec.install "puente-host/puente-host" => "puente-host"
     inreplace libexec/"puente-host" do |s|
       s.gsub! "@HOMEBREW_PREFIX@", HOMEBREW_PREFIX
       s.gsub! "@GOPASS_JSONAPI@", formula_opt_bin("gopass-jsonapi")/"gopass-jsonapi"
     end
 
-    bin.install "puente-host/puente-setup.sh" => "puente-setup"
+    bin.install "puente-host/puente-setup" => "puente-setup"
     inreplace bin/"puente-setup", "@HOST@", opt_libexec/"puente-host"
   end
 

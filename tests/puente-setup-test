@@ -9,7 +9,7 @@ trap 'rm -rf "$work"' EXIT
 
 host="$work/libexec/puente-host"
 mkdir -p "$work/libexec" "$work/home"
-sed "s|@HOST@|$host|" "$root/puente-host/puente-setup.sh" >"$work/puente-setup"
+sed "s|@HOST@|$host|" "$root/puente-host/puente-setup" >"$work/puente-setup"
 chmod +x "$work/puente-setup"
 setup() { HOME="$work/home" "$work/puente-setup" "$@"; }
 
@@ -31,7 +31,7 @@ EOF
 
 setup install >/dev/null 2>&1 && fail "install ran without the host"
 sed "s|@GOPASS_JSONAPI@|/bin/true|; s|@HOMEBREW_PREFIX@|$work|" \
-	"$root/puente-host/puente-host.sh" >"$host"
+	"$root/puente-host/puente-host" >"$host"
 chmod +x "$host"
 
 setup install >/dev/null 2>&1 && fail "install found a browser in an empty home"

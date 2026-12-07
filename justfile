@@ -14,12 +14,12 @@ style:
 
 # shellcheck and shfmt on puente-host's scripts and the tests.
 lint:
-    shellcheck puente-host/*.sh tests/*.sh
+    shellcheck puente-host/puente-host puente-host/puente-setup tests/puente-setup-test
     shfmt --diff puente-host tests
 
 # puente-setup against a throwaway home folder.
 test:
-    sh tests/puente-setup.sh
+    sh tests/puente-setup-test
 
 fmt:
     shfmt --write puente-host tests
