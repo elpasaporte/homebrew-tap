@@ -1,5 +1,7 @@
 # homebrew-tap
 
+![El Pasaporte logo: a passport with a key on its cover](https://raw.githubusercontent.com/elpasaporte/.github/main/brand/logo.svg)
+
 *El pasaporte* is Spanish for "the passport": a family of tools that take one gopass password store to every device. This repository is its Homebrew tap.
 
 ```bash
