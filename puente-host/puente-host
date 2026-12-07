@@ -8,6 +8,8 @@ export PATH="@HOMEBREW_PREFIX@/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 # macOS gives a process an open-files limit near 2^31. gnupg 2.5 calls fstat()
 # on every possible descriptor when it starts and hangs, so gpg-agent never
 # makes its socket.
+# dash and macOS /bin/sh both have ulimit -n, though POSIX does not name it.
+# shellcheck disable=SC3045
 ulimit -n 10240 2>/dev/null
 
 # A browser has no terminal, so start the agent here: it then asks for the
