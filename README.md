@@ -69,7 +69,7 @@ CI runs `brew test-bot --only-tap-syntax` (style, `brew readall` and `brew audit
 
 ## Related
 
-- [passwords-droid](https://github.com/elpasaporte/passwords-droid): the Android client.
+- [pasaporte-android](https://github.com/elpasaporte/pasaporte-android): the Android client.
 - [puente](https://github.com/elpasaporte/puente): the browser extension.
 
 ## License
