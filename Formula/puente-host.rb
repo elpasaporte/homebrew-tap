@@ -48,5 +48,8 @@ class PuenteHost < Formula
 
     system bin/"puente-setup", "remove", "chrome"
     refute_path_exists manifests/"com.justwatch.gopass.json"
+
+    firefox = JSON.parse(shell_output("#{bin}/puente-setup print firefox"))
+    assert_includes firefox["allowed_extensions"], "puente@elpasaporte.github.io"
   end
 end

@@ -7,10 +7,10 @@ set -eu
 HOST="@HOST@"
 NAME="com.justwatch.gopass"
 BROWSERS="chrome chrome-beta chromium brave firefox"
-# The Chrome Web Store ID and the Firefox add-on ID of gopassbridge, which
-# puente keeps so both work with the same manifest.
+# The Chrome Web Store ID of gopassbridge, and the Firefox add-on IDs of
+# puente and gopassbridge, so both extensions work with the same manifest.
 CHROME_ORIGINS="chrome-extension://kkhfnlkhiapbiehimabddjbimfaijdhk/"
-FIREFOX_EXTENSION="{eec37db0-22ad-4bf1-9068-5ae08df8c7e9}"
+FIREFOX_EXTENSIONS="puente@elpasaporte.github.io {eec37db0-22ad-4bf1-9068-5ae08df8c7e9}"
 
 usage() {
 	cat <<EOF
@@ -63,15 +63,16 @@ manifest_dir() {
 manifest() {
 	if [ "$1" = firefox ]; then
 		key=allowed_extensions
-		allowed="        \"$FIREFOX_EXTENSION\""
+		ids=$FIREFOX_EXTENSIONS
 	else
 		key=allowed_origins
-		allowed=""
-		for origin in $CHROME_ORIGINS; do
-			allowed="${allowed:+$allowed,
-}        \"$origin\""
-		done
+		ids=$CHROME_ORIGINS
 	fi
+	allowed=""
+	for id in $ids; do
+		allowed="${allowed:+$allowed,
+}        \"$id\""
+	done
 	cat <<EOF
 {
     "name": "$NAME",

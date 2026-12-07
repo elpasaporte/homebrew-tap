@@ -64,6 +64,7 @@ json "$chrome/$manifest" path "$host"
 json "$chrome/$manifest" type stdio
 json "$chrome/$manifest" allowed_origins "chrome-extension://kkhfnlkhiapbiehimabddjbimfaijdhk/"
 json "$firefox/$manifest" path "$host"
+json "$firefox/$manifest" allowed_extensions "puente@elpasaporte.github.io"
 json "$firefox/$manifest" allowed_extensions "{eec37db0-22ad-4bf1-9068-5ae08df8c7e9}"
 [ -e "$brave/$manifest" ] && fail "install wrote for brave, which has no profile"
 [ -e "$beta/$manifest" ] && fail "install wrote for chrome-beta, which has no profile"
