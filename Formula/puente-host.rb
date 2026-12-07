@@ -1,6 +1,8 @@
 class PuenteHost < Formula
   desc "Native messaging host that connects the puente extension to gopass"
   homepage "https://github.com/elpasaporte/puente"
+  url "https://github.com/elpasaporte/homebrew-tap/archive/refs/tags/puente-host-0.1.0.tar.gz"
+  sha256 "0faec2337be1d26991bf74d0a69188d070301da0f6d1bd0ec716c32099c9eb13"
   license "MIT"
   head "https://github.com/elpasaporte/homebrew-tap.git", branch: "main"
 

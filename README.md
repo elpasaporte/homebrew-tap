@@ -16,10 +16,10 @@ brew tap elpasaporte/tap
 | `respaldo` | cask | [respaldo](https://github.com/elpasaporte/respaldo), which makes a printable recovery kit for the GPG key of a gopass store. |
 | `puente-host` | formula | The native messaging host for [puente](https://github.com/elpasaporte/puente), the browser extension, and the `puente-setup` command that registers it with the browsers. |
 
-`puente-host` builds from `main`, because its two scripts live in this repository:
+`puente-host` installs its two scripts, which live in this repository, from a tag `puente-host-X.Y.Z`; `--HEAD` takes them from `main`:
 
 ```bash
-brew install --HEAD elpasaporte/tap/puente-host
+brew install elpasaporte/tap/puente-host
 ```
 
 ## revisor and respaldo
