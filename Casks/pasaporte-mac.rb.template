@@ -1,0 +1,32 @@
+# A template for the cask of the macOS app. It waits for the first release of
+# https://github.com/elpasaporte/pasaporte-mac: a cask needs a real download,
+# its checksum and a version. It is not named .rb on purpose, because
+# `brew readall` (and so `brew test-bot`) refuses a cask file with no cask in
+# it. To enable it: rename it to pasaporte-mac.rb, fill in the version and the
+# sha256 of the release, remove the leading "# " of every line below, and run
+# `just ci`.
+#
+# cask "pasaporte-mac" do
+#   version "0.1.0"
+#   sha256 "the sha256 of Pasaporte-#{version}.zip"
+#
+#   url "https://github.com/elpasaporte/pasaporte-mac/releases/download/v#{version}/Pasaporte-#{version}.zip"
+#   name "Pasaporte"
+#   desc "Client for a gopass password store"
+#   homepage "https://github.com/elpasaporte/pasaporte-mac"
+#
+#   livecheck do
+#     url :url
+#     strategy :github_latest
+#   end
+#
+#   depends_on macos: :tahoe
+#
+#   app "Pasaporte.app"
+#
+#   # Check these paths against the bundle ID of the release.
+#   zap trash: [
+#     "~/Library/Application Support/Pasaporte",
+#     "~/Library/Preferences/io.github.elpasaporte.pasaporte.plist",
+#   ]
+# end
