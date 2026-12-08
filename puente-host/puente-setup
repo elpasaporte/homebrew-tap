@@ -1,6 +1,6 @@
 #!/bin/sh
 # Writes the native-messaging manifests that let puente (and gopassbridge)
-# talk to gopass-jsonapi. Homebrew cannot write to the home directory, so the
+# talk to pilar, the host that puente-host installs. Homebrew cannot write to the home directory, so the
 # user runs this once after "brew install puente-host".
 set -eu
 

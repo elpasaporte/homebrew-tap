@@ -30,7 +30,7 @@ EOF
 }
 
 setup install >/dev/null 2>&1 && fail "install ran without the host"
-sed "s|@GOPASS_JSONAPI@|/bin/true|; s|@HOMEBREW_PREFIX@|$work|" \
+sed "s|@PILAR@|/bin/true|; s|@HOMEBREW_PREFIX@|$work|" \
 	"$root/puente-host/puente-host" >"$host"
 chmod +x "$host"
 

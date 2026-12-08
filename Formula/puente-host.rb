@@ -6,13 +6,25 @@ class PuenteHost < Formula
   license "MIT"
   head "https://github.com/elpasaporte/homebrew-tap.git", branch: "main"
 
-  depends_on "gopass-jsonapi"
+  depends_on "go" => :build
+  depends_on "gopass"
+
+  # pilar is gopass-jsonapi with the messages puente needs (getIcons).
+  resource "pilar" do
+    url "https://github.com/elpasaporte/pilar/archive/refs/tags/v1.17.7-pilar.1.tar.gz"
+    version "1.17.7-pilar.1"
+    sha256 "4a4c4ee1fce7b680a262de2db4e739f76903e37bab5684755167bc0911553999"
+  end
 
   def install
+    resource("pilar").stage do |r|
+      system "go", "build", *std_go_args(output: libexec/"pilar", ldflags: "-X main.version=#{r.version}")
+    end
+
     libexec.install "puente-host/puente-host" => "puente-host"
     inreplace libexec/"puente-host" do |s|
       s.gsub! "@HOMEBREW_PREFIX@", HOMEBREW_PREFIX
-      s.gsub! "@GOPASS_JSONAPI@", formula_opt_bin("gopass-jsonapi")/"gopass-jsonapi"
+      s.gsub! "@PILAR@", opt_libexec/"pilar"
     end
 
     bin.install "puente-host/puente-setup" => "puente-setup"
@@ -43,8 +55,8 @@ class PuenteHost < Formula
     assert_equal "com.justwatch.gopass", manifest["name"]
     assert_equal (opt_libexec/"puente-host").to_s, manifest["path"]
     assert_includes manifest["allowed_origins"], "chrome-extension://kkhfnlkhiapbiehimabddjbimfaijdhk/"
-    assert_match "exec \"#{formula_opt_bin("gopass-jsonapi")}/gopass-jsonapi\" listen",
-                 (libexec/"puente-host").read
+    assert_match "exec \"#{opt_libexec}/pilar\" listen", (libexec/"puente-host").read
+    assert_match "1.17.7", shell_output("#{libexec}/pilar --version")
 
     system bin/"puente-setup", "remove", "chrome"
     refute_path_exists manifests/"com.justwatch.gopass.json"

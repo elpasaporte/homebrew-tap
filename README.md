@@ -45,7 +45,7 @@ go install github.com/elpasaporte/respaldo/cmd/respaldo@latest
 
 A browser extension can talk to a program on the computer only through a native messaging host: the browser reads a small JSON manifest from a folder in the home directory, and the manifest names the program to start. The manifest for puente is `com.justwatch.gopass.json`, the name that gopassbridge and `gopass-jsonapi configure` use, so puente and gopassbridge both work with it. It allows the Chrome Web Store ID `kkhfnlkhiapbiehimabddjbimfaijdhk`, and the Firefox IDs `puente@elpasaporte.github.io` of puente and `{eec37db0-22ad-4bf1-9068-5ae08df8c7e9}` of gopassbridge.
 
-The host starts `gpg-agent`, works around the open-files limit of macOS that makes gnupg 2.5 hang, and then runs `gopass-jsonapi listen`. Homebrew cannot write to the home directory when it installs a formula, so after the install run:
+The host starts `gpg-agent`, works around the open-files limit of macOS that makes gnupg 2.5 hang, and then runs `pilar listen`. [pilar](https://github.com/elpasaporte/pilar) is El Pasaporte's copy of gopass-jsonapi: it answers every message gopass-jsonapi answers, and adds the ones puente needs, such as the folder icons of the store. The formula builds it from a tag of its repository. Homebrew cannot write to the home directory when it installs a formula, so after the install run:
 
 ```bash
 puente-setup install
