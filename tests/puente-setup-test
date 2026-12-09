@@ -42,6 +42,7 @@ Darwin)
 	chrome="$support/Google/Chrome"
 	beta="$support/Google/Chrome Beta/NativeMessagingHosts"
 	brave="$support/BraveSoftware/Brave-Browser/NativeMessagingHosts"
+	edge="$support/Microsoft Edge"
 	firefox_profiles="$support/Firefox"
 	firefox="$support/Mozilla/NativeMessagingHosts"
 	;;
@@ -49,13 +50,15 @@ Linux)
 	chrome="$work/home/.config/google-chrome"
 	beta="$work/home/.config/google-chrome-beta/NativeMessagingHosts"
 	brave="$work/home/.config/BraveSoftware/Brave-Browser/NativeMessagingHosts"
+	edge="$work/home/.config/microsoft-edge"
 	firefox_profiles="$work/home/.mozilla"
 	firefox="$work/home/.mozilla/native-messaging-hosts"
 	;;
 *) fail "unsupported system $(uname -s)" ;;
 esac
-mkdir -p "$chrome" "$firefox_profiles"
+mkdir -p "$chrome" "$edge" "$firefox_profiles"
 chrome="$chrome/NativeMessagingHosts"
+edge="$edge/NativeMessagingHosts"
 
 setup install >/dev/null
 manifest="com.justwatch.gopass.json"
@@ -63,6 +66,7 @@ json "$chrome/$manifest" name com.justwatch.gopass
 json "$chrome/$manifest" path "$host"
 json "$chrome/$manifest" type stdio
 json "$chrome/$manifest" allowed_origins "chrome-extension://kkhfnlkhiapbiehimabddjbimfaijdhk/"
+json "$edge/$manifest" allowed_origins "chrome-extension://kkhfnlkhiapbiehimabddjbimfaijdhk/"
 json "$firefox/$manifest" path "$host"
 json "$firefox/$manifest" allowed_extensions "puente@elpasaporte.github.io"
 json "$firefox/$manifest" allowed_extensions "{eec37db0-22ad-4bf1-9068-5ae08df8c7e9}"
@@ -85,6 +89,7 @@ setup remove chrome >/dev/null
 setup remove >/dev/null
 [ -e "$firefox/$manifest" ] && fail "remove left the firefox manifest"
 [ -e "$brave/$manifest" ] && fail "remove left the brave manifest"
+[ -e "$edge/$manifest" ] && fail "remove left the edge manifest"
 [ -e "$beta/$manifest" ] && fail "remove left the chrome-beta manifest"
 
 echo "puente-setup: all checks passed"
