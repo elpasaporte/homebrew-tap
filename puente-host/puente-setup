@@ -7,10 +7,10 @@ set -eu
 HOST="@HOST@"
 NAME="com.justwatch.gopass"
 BROWSERS="chrome chrome-beta chromium brave edge firefox"
-# The Chrome Web Store ID of gopassbridge, the Microsoft Edge Add-ons ID of
-# puente, and the Firefox add-on IDs of puente and gopassbridge, so both
-# extensions work with the same manifest.
-CHROME_ORIGINS="chrome-extension://kkhfnlkhiapbiehimabddjbimfaijdhk/ chrome-extension://odokaiomapelokcpchbfmhhjmkgddlej/"
+# The Chrome Web Store IDs of gopassbridge and puente, the Microsoft Edge
+# Add-ons ID of puente, and the Firefox add-on IDs of puente and gopassbridge,
+# so both extensions work with the same manifest.
+CHROME_ORIGINS="chrome-extension://kkhfnlkhiapbiehimabddjbimfaijdhk/ chrome-extension://dcfljialplggfhjgbpjgkmdidipijddc/ chrome-extension://odokaiomapelokcpchbfmhhjmkgddlej/"
 FIREFOX_EXTENSIONS="puente@elpasaporte.github.io {eec37db0-22ad-4bf1-9068-5ae08df8c7e9}"
 
 usage() {

@@ -66,6 +66,7 @@ json "$chrome/$manifest" name com.justwatch.gopass
 json "$chrome/$manifest" path "$host"
 json "$chrome/$manifest" type stdio
 json "$chrome/$manifest" allowed_origins "chrome-extension://kkhfnlkhiapbiehimabddjbimfaijdhk/"
+json "$chrome/$manifest" allowed_origins "chrome-extension://dcfljialplggfhjgbpjgkmdidipijddc/"
 json "$edge/$manifest" allowed_origins "chrome-extension://kkhfnlkhiapbiehimabddjbimfaijdhk/"
 json "$edge/$manifest" allowed_origins "chrome-extension://odokaiomapelokcpchbfmhhjmkgddlej/"
 json "$firefox/$manifest" path "$host"
