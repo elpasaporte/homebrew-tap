@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-The Homebrew tap of the elpasaporte tools (`brew tap elpasaporte/tap`). The README says what each formula and cask is.
+The Homebrew tap of the elpasaporte tools (`brew tap elpasaporte/tap`). The README says what each formula and cask is; `docs/puente-host.md` and `docs/casks.md` hold the detail.
 
 ## Commands
 

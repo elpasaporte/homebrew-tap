@@ -1,0 +1,9 @@
+# puente-host
+
+`puente-host` installs its two scripts, which live in this repository, from a tag `puente-host-X.Y.Z`; `--HEAD` takes them from `main`.
+
+A browser extension can talk to a program on the computer only through a native messaging host: the browser reads a small JSON manifest from a folder in the home directory, and the manifest names the program to start. The manifest for puente is `com.justwatch.gopass.json`, the name that gopassbridge and `gopass-jsonapi configure` use, so puente and gopassbridge both work with it. It allows the Chrome Web Store IDs `kkhfnlkhiapbiehimabddjbimfaijdhk` of gopassbridge and `dcfljialplggfhjgbpjgkmdidipijddc` of puente, the Microsoft Edge Add-ons ID `odokaiomapelokcpchbfmhhjmkgddlej` of puente, and the Firefox IDs `puente@elpasaporte.github.io` of puente and `{eec37db0-22ad-4bf1-9068-5ae08df8c7e9}` of gopassbridge.
+
+The host starts `gpg-agent`, works around the open-files limit of macOS that makes gnupg 2.5 hang, and then runs `pilar listen`. [pilar](https://github.com/elpasaporte/pilar) is El Pasaporte's copy of gopass-jsonapi: it answers every message gopass-jsonapi answers, and adds the ones puente needs, such as the folder icons of the store. The formula installs the binary of a pilar release for the machine.
+
+Homebrew cannot write to the home directory when it installs a formula, so `puente-setup install` writes the manifests after the install. It writes the manifest for each of Chrome, Chrome Beta, Chromium, Brave, Edge and Firefox that has a profile folder; name the browsers to choose them (`puente-setup install brave firefox`). It replaces a manifest that `gopass-jsonapi configure` wrote. Add `--extension-id <id>` to also allow an unpacked build of puente, `puente-setup print chrome` shows a manifest without writing it, and `puente-setup remove` takes them all away again.
