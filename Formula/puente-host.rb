@@ -4,6 +4,7 @@ class PuenteHost < Formula
   url "https://github.com/elpasaporte/homebrew-tap/archive/refs/tags/puente-host-0.6.0.tar.gz"
   sha256 "44ba75f358fc6839cfd25202314c3dd2118759b60072af8cc2d3ede03e6569ff"
   license "MIT"
+  revision 1
   head "https://github.com/elpasaporte/homebrew-tap.git", branch: "main"
 
   depends_on "gopass"
@@ -14,16 +15,16 @@ class PuenteHost < Formula
   on_macos do
     on_arm do
       resource "pilar" do
-        url "https://github.com/elpasaporte/pilar/releases/download/v1.17.7-pilar.2/pilar_darwin_arm64.tar.gz"
-        version "1.17.7-pilar.2"
-        sha256 "6b6b395b42d5b2be6e09deee6950d3ce14f2b13e45451418e08f61f02e72c69a"
+        url "https://github.com/elpasaporte/pilar/releases/download/v1.17.7-pilar.3/pilar_darwin_arm64.tar.gz"
+        version "1.17.7-pilar.3"
+        sha256 "2007d067197b6f7981a0b708e744f8dcaece09d22a01327174286648a20e2ffa"
       end
     end
     on_intel do
       resource "pilar" do
-        url "https://github.com/elpasaporte/pilar/releases/download/v1.17.7-pilar.2/pilar_darwin_amd64.tar.gz"
-        version "1.17.7-pilar.2"
-        sha256 "8dc07a3278eede8191489f1f1c7f96727f867e1a89f885e1de42ef690ef86339"
+        url "https://github.com/elpasaporte/pilar/releases/download/v1.17.7-pilar.3/pilar_darwin_amd64.tar.gz"
+        version "1.17.7-pilar.3"
+        sha256 "d4371676102db28cd33fd7af0e57a77cca181a000ff7f464f9e243faa365917f"
       end
     end
   end
@@ -31,16 +32,16 @@ class PuenteHost < Formula
   on_linux do
     on_arm do
       resource "pilar" do
-        url "https://github.com/elpasaporte/pilar/releases/download/v1.17.7-pilar.2/pilar_linux_arm64.tar.gz"
-        version "1.17.7-pilar.2"
-        sha256 "bee9d0b5a9ba36f54992053759a4be5b55ca9168cd28270fb57ce7d8d69ac816"
+        url "https://github.com/elpasaporte/pilar/releases/download/v1.17.7-pilar.3/pilar_linux_arm64.tar.gz"
+        version "1.17.7-pilar.3"
+        sha256 "511a0abb8aee8b4fbc46e1ea66098e68a817c6977337c920a6c9470b88a58269"
       end
     end
     on_intel do
       resource "pilar" do
-        url "https://github.com/elpasaporte/pilar/releases/download/v1.17.7-pilar.2/pilar_linux_amd64.tar.gz"
-        version "1.17.7-pilar.2"
-        sha256 "05239d16326f7e87fd99fb5b09bc05174730e2d6ad64d3ed6308640dfc366e5a"
+        url "https://github.com/elpasaporte/pilar/releases/download/v1.17.7-pilar.3/pilar_linux_amd64.tar.gz"
+        version "1.17.7-pilar.3"
+        sha256 "d989626b1abbed34fcb61e8709fa29ec064b8805bf76113fcb23a459d465943a"
       end
     end
   end
